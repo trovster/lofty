@@ -38,15 +38,18 @@ h2 { font-weight: 600; }
 @media (hover: hover) { .row button:hover { background: rgb(47 58 92 / 0.62); } .round:hover { background: rgb(47 58 92 / 0.28); } }
 
 /* Clouds roll over while one place is swapped for another, and for a moment when you step in or out of the basket. */
-.cloud { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: radial-gradient(circle at 30% 40%, #fffaf0, #e9eef4 60%, #d9e4ee); transition: opacity 0.6s ease-in-out; }
+.cloud { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: radial-gradient(circle at 30% 40%, #8dbadf, #6fa8d6 65%); transition: opacity 0.6s ease-in-out; }
 .cloudy .cloud { opacity: 1; pointer-events: auto; }
 .blink .cloud { opacity: 0.35; transition-duration: 0.12s; }
 
-.title { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(47 58 92 / 0.22), transparent 34%, transparent 62%, rgb(47 58 92 / 0.3)); transition: opacity 0.6s, visibility 0s; }
+/* Above the cloud, so that the logo stays while the place behind it changes. */
+.title { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: linear-gradient(rgb(47 58 92 / 0.22), transparent 34%, transparent 62%, rgb(47 58 92 / 0.3)); transition: opacity 0.6s, visibility 0s; }
 .title .logo { filter: drop-shadow(0 2px 14px rgb(47 58 92 / 0.45)); }
-#app:not([data-state='title']) .title { opacity: 0; visibility: hidden; transition-delay: 0s, 0.6s; }
+#app:not([data-state='title'], .cloudy) .title { opacity: 0; visibility: hidden; transition-delay: 0s, 0.6s; }
+.choose { transition: opacity 0.4s; }
+.cloudy .choose, #app:not([data-state='title']) .choose { opacity: 0; }
 .choose { position: absolute; left: 50%; translate: -50% 0; bottom: calc(max(3.5vh, 14px) + var(--bottom)); width: min(420px, 94vw); display: grid; justify-items: center; gap: clamp(6px, 1.5vh, 14px); text-align: center; text-shadow: var(--shadow); }
-.title button { pointer-events: auto; }
+#app:not(.cloudy) .title button { pointer-events: auto; }
 .title .main, .title .row button { text-shadow: none; }
 .where { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; width: 100%; }
 .where button { width: 52px; height: 52px; filter: drop-shadow(0 1px 5px rgb(47 58 92 / 0.7)); }
@@ -74,7 +77,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 0.4em; border: 1px sol
 @media (hover: hover) and (pointer: fine) { .mouse { display: grid !important; } .touch { display: none !important; } }
 @media (max-height: 460px) { .pause dl { display: none !important; } }
 
-.buttons { position: absolute; z-index: 3; top: calc(8px + var(--top)); display: flex; gap: 2px; transition: opacity 0.8s; }
+.buttons { position: absolute; z-index: 5; top: calc(8px + var(--top)); display: flex; gap: 2px; transition: opacity 0.8s; }
 .buttons.left { left: calc(8px + var(--left)); }
 .buttons.right { right: calc(8px + var(--right)); }
 #mute[aria-pressed='true'] .on, #mute[aria-pressed='false'] .off { display: none; }
