@@ -22,7 +22,7 @@ export type Time = typeof TIMES[number]
 const LOOKS: Record<Time, Look> = {
   first: { sky: '#7fadca', horizon: '#fbe0c0', light: '#fff1da', shade: '#a0a7ba', glow: '#ffe6b4', cloud: '#fff1e2', under: '#cdc3d2', up: 9, around: 38, sun: 0.9, stars: 0, mist: 1 },
   morning: { sky: '#5fb0d6', horizon: '#eef1e2', light: '#fffbf0', shade: '#8fa9b6', glow: '#fff6d8', cloud: '#ffffff', under: '#cbdbe4', up: 42, around: -62, sun: 1, stars: 0, mist: 0.1 },
-  late: { sky: '#6c9fc4', horizon: '#ffd298', light: '#fff0d2', shade: '#a596a8', glow: '#ffe0a0', cloud: '#fff0d8', under: '#dcb0a4', up: 15, around: -34, sun: 1, stars: 0, mist: 0.08 },
+  late: { sky: '#6c9fc4', horizon: '#ffd298', light: '#fff0d2', shade: '#a596a8', glow: '#ffe0a0', cloud: '#fff0d8', under: '#dcb0a4', up: 15, around: -58, sun: 1, stars: 0, mist: 0.08 },
   dusk: { sky: '#33406e', horizon: '#ea9a80', light: '#d9c4d6', shade: '#7f86ad', glow: '#ffb48c', cloud: '#c98fa0', under: '#5d5a88', up: -3, around: -26, sun: 0, stars: 0.7, mist: 0.2 },
   night: { sky: '#222e58', horizon: '#8b7f9f', light: '#a9b0d0', shade: '#66709c', glow: '#d8a8a0', cloud: '#5f6490', under: '#3c4270', up: -6, around: -180, sun: 0, stars: 1, mist: 0.6 },
 }
