@@ -2,7 +2,9 @@
 
 > **Rise gently. Wander freely. Land softly.**
 
-Not built yet. It will be playable at https://lofty.games.trovster.com
+[![Play Lofty](play-the-game.svg)](https://lofty.games.trovster.com)
+
+Not built yet.
 
 ```bash
 npm install
