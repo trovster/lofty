@@ -1,0 +1,76 @@
+/** Something small that happens when you land in the right sort of place. `where` is a landmark's name or a tag from its location. */
+export interface Moment { where: string; title: string; note: string; cast: [kind: string, count: number, ...tints: string[]][]; voice?: string }
+const m = (where: string, title: string, note: string, cast: Moment['cast'], voice?: string): Moment => ({ where, title, note, cast, voice })
+const BRIGHT = ['#d8442e', '#2f5f78', '#f0b545', '#7fb0ac'], WHITES = ['#f8f4ea', '#f0ead8']
+
+export const MOMENTS: Record<string, Moment[]> = {
+  england: [
+    m('village', 'The pub brings out a table', 'Somebody has already found you a chair.', [['table', 1, '#a9713f'], ['person', 5, ...BRIGHT], ['dog', 1, '#8a5a3c']], 'bell'),
+    m('village', 'The band starts up', 'They only know three tunes. All three are good.', [['drum', 2, '#d8442e'], ['person', 7, '#2f4f9a', '#d8442e']], 'band'),
+    m('village', 'Cricket stops for tea', 'You are asked to umpire. You decline.', [['person', 8, ...WHITES], ['table', 1, '#f6ecd2']], 'bell'),
+    m('village', 'Straight into the fête', 'You win a jar of marmalade.', [['gazebo', 2, '#f0b545', '#7fb0ac'], ['person', 6, ...BRIGHT]], 'bell'),
+    m('village', 'Geese inspect the basket', 'They find it satisfactory.', [['goose', 8, '#f8f4ea'], ['person', 2, ...BRIGHT]], 'goose'),
+    m('castle', 'Down on the castle lawn', 'The duchess would like a go.', [['person', 4, '#8a4a8c', '#f0b545', '#2f5f78'], ['dog', 2, '#c9a57c']], 'bell'),
+    m('castle', 'Croquet, interrupted', 'The basket is now the fifth hoop.', [['person', 4, ...WHITES], ['table', 1, '#f6ecd2']], 'bird'),
+    m('lake', 'An island to yourself', 'Until the rowing boat arrives with sandwiches.', [['boat', 1, '#7fb0ac'], ['person', 2, ...BRIGHT], ['duck', 5, '#8a6a4c', '#f4efe2']], 'duck'),
+    m('lake', 'The ducks come ashore', 'They have heard about the sandwiches.', [['duck', 11, '#8a6a4c', '#f4efe2', '#5f7f46']], 'duck'),
+    m('horse', 'On the white horse’s back', 'It has been running across this hill for a very long time.', [['person', 3, ...BRIGHT], ['sheep', 6, '#f4efe2']], 'sheep'),
+    m('windmill', 'The miller waves a loaf', 'Still warm. You get the crusty end.', [['person', 2, '#f6ecd2', '#7fb0ac'], ['table', 1, '#a9713f']], 'bird'),
+    m('windmill', 'Flour on everything', 'Including, now, the balloon.', [['person', 2, ...WHITES], ['cat', 2, '#e8893a', '#f4efe2']], 'bird'),
+    m('river', 'An angler puts a finger to their lips', 'You were as quiet as you could be.', [['person', 1, '#5f7046'], ['duck', 4, '#8a6a4c']], 'duck'),
+    m('river', 'Swans go by', 'They do not look round.', [['goose', 5, '#ffffff']], 'duck'),
+    m('hill', 'Kites on the hill', 'Yours is the biggest.', [['kite', 4, ...BRIGHT], ['person', 4, ...BRIGHT]], 'bird'),
+    m('hill', 'The sheepdog rounds you up', 'You are the strangest sheep it has met.', [['dog', 1, '#3a3430'], ['sheep', 9, '#f4efe2'], ['person', 1, '#5f7046']], 'dog'),
+    m('wood', 'A fox looks out of the trees', 'And goes back in.', [['dog', 1, '#d8742e']], 'bird'),
+    m('lane', 'The village bus waits', 'Nobody on it is in a hurry.', [['bus', 1, '#d8442e'], ['person', 4, ...BRIGHT]], 'tractor'),
+    m('hay', 'Among the hay bales', 'The best seat in the county.', [['bale', 4, '#d9bd62'], ['person', 1, '#d8442e'], ['cat', 1, '#4a3a34']], 'bird'),
+    m('pasture', 'The cows stand in a ring', 'It feels like a meeting.', [['cow', 8, '#f2ece0', '#8a5a3c']], 'cow'),
+    m('field', 'The farmer brings a flask', 'And asks if you saw a blue tractor from up there.', [['person', 1, '#5f7046'], ['dog', 1, '#3a3430'], ['tractor', 1, '#2f7f86']], 'tractor'),
+    m('field', 'Children run across the field', 'First one there gets to hold the rope.', [['child', 6, ...BRIGHT]], 'bird'),
+  ],
+  provence: [
+    m('lavender', 'At the end of a row', 'A picnic cloth goes down. There is a place for you.', [['cloth', 1, '#d8442e'], ['person', 4, '#f6ecd2', '#7fb0ac', '#d8442e']], 'cicada'),
+    m('lavender', 'The bees carry on', 'You can hear nothing else.', [['hive', 5, '#7fb0ac', '#f0b545', '#f6ecd2']], 'bee'),
+    m('lavender', 'The cutters stop for lunch', 'You will smell of lavender for a week.', [['tractor', 1, '#7fb0ac'], ['person', 5, '#f6ecd2', '#f0b545']], 'tractor'),
+    m('hill village', 'Boules in the square', 'The basket is declared part of the pitch.', [['person', 6, '#f6ecd2', '#2f5f78', '#d8442e'], ['dog', 1, '#c9a57c']], 'clock'),
+    m('hill village', 'The café pulls up a chair', 'It is always the right time for an apricot tart.', [['table', 2, '#f6ecd2'], ['person', 4, ...BRIGHT]], 'clock'),
+    m('farm', 'The farm dog has opinions', 'By the time you leave, you are friends.', [['dog', 1, '#8a5a3c'], ['person', 2, ...BRIGHT], ['goose', 4, '#f8f4ea']], 'dog'),
+    m('chapel', 'A wedding looks up', 'You are in every photograph.', [['person', 9, '#ffffff', '#2f3a5c', '#e9a0a8', '#7fb0ac']], 'clock'),
+    m('hives', 'The beekeeper lifts a frame', 'Lavender honey, straight off the comb.', [['person', 1, '#ffffff'], ['hive', 3, '#f0b545', '#7fb0ac']], 'bee'),
+    m('sunflowers', 'Among the sunflowers', 'They all turn to look.', [['person', 2, '#f0b545', '#2f5f78']], 'bee'),
+    m('olives', 'Shade under the olives', 'Someone left a hammock. Nobody minds.', [['goat', 5, '#efe6d6', '#8a6a4c']], 'cicada'),
+    m('hill', 'A painter asks you not to move', 'You hold still for as long as you can.', [['easel', 1, '#a9713f'], ['person', 1, '#7fb0ac']], 'cicada'),
+    m('scrub', 'Goats take an interest', 'Mostly in the wicker.', [['goat', 7, '#efe6d6', '#8a6a4c', '#4a3a34']], 'goatbell'),
+    m('field', 'A cyclist stops for a rest', 'You swap water for a biscuit.', [['bicycle', 1, '#d8442e'], ['person', 1, '#f0b545']], 'cicada'),
+  ],
+  cappadocia: [
+    m('valley', 'The crew arrives with breakfast', 'They followed your shadow all the way.', [['truck', 1, '#f6ecd2'], ['person', 5, ...BRIGHT], ['table', 1, '#f6ecd2']], 'burner'),
+    m('valley', 'Straight onto the trailer', 'The crew pretends this happens every day.', [['truck', 1, '#7fb0ac'], ['person', 4, '#d8442e']], 'burner'),
+    m('vines', 'Between the vines', 'The grapes are nearly ready. You are asked to come back.', [['person', 2, '#f0b545', '#8a4a8c'], ['donkey', 1, '#8f857c']], 'goatbell'),
+    m('apricots', 'Apricots on every roof', 'And now in the basket.', [['person', 3, ...BRIGHT], ['cat', 2, '#e8893a', '#f4efe2']], 'pigeon'),
+    m('cave village', 'Tea on a carpet', 'Then more tea.', [['cloth', 2, '#b4533a', '#8c3b2a'], ['person', 5, ...BRIGHT], ['cat', 1, '#4a3a34']], 'goatbell'),
+    m('cave village', 'The whole street comes out', 'Every window in the rock has someone waving from it.', [['person', 10, ...BRIGHT, '#8a4a8c']], 'dog'),
+    m('rock castle', 'Under the great rock', 'A thousand years of windows look down.', [['person', 3, ...BRIGHT], ['horse', 1, '#8a5a3c']], 'pigeon'),
+    m('pigeon houses', 'The pigeons go up all at once', 'And come down again, pretending nothing happened.', [['pigeon', 14, '#f4efe6', '#a9acb8']], 'pigeon'),
+    m('plateau', 'Wild horses stop to look', 'Then one of them sneezes, and they are gone.', [['horse', 6, '#8a5a3c', '#c9a57c', '#4a3428', '#e6ddd0']], 'horse'),
+    m('field', 'Another balloon’s breakfast', 'There is plenty. Sit down.', [['cloth', 1, '#7fb0ac'], ['person', 6, ...BRIGHT]], 'burner'),
+  ],
+  timimoun: [
+    m('ksar', 'Someone pours mint tea', 'From very high up. Not a drop is spilt.', [['cloth', 1, '#8c3b2a'], ['table', 1, '#c9973f'], ['person', 5, '#f4ead6', '#2f4f9a', '#7fb0ac']], 'water'),
+    m('ksar', 'Drums in the square', 'The walls keep the sound in, and hand it back.', [['drum', 3, '#a9713f', '#d8442e'], ['person', 8, '#f4ead6', '#f0b545', '#2f4f9a']], 'band'),
+    m('garden', 'Dates from the nearest palm', 'You are shown which ones to choose.', [['person', 3, '#f4ead6', '#7fb0ac'], ['donkey', 1, '#8f857c']], 'water'),
+    m('garden', 'Children in the gardens', 'They saw you before you saw the oasis.', [['child', 7, '#d8442e', '#f0b545', '#2f4f9a', '#7fb0ac']], 'water'),
+    m('camp', 'A place by the fire', 'Bread, baked in the sand.', [['cloth', 1, '#d8442e'], ['person', 4, '#2f4f9a', '#f4ead6']], 'camel'),
+    m('old fort', 'Alone in the old fort', 'Swifts go in and out of the towers.', [['cat', 1, '#d9a878']], 'bird'),
+    m('dune', 'Your footprints, and nobody else’s', 'By the morning there will be none at all.', [], 'sand'),
+    m('dune', 'Down between the dunes', 'It is so quiet that you can hear the sand move.', [['cat', 1, '#e6c08a']], 'sand'),
+    m('salt', 'On the dry salt lake', 'It is flat in every direction, and it crunches.', [['camel', 3, '#d9a878', '#ecd2ac']], 'sand'),
+    m('plain', 'The camels walk over', 'They have all the time in the world.', [['camel', 6, '#d9a878', '#c08a5c', '#ecd2ac'], ['person', 1, '#2f4f9a']], 'camel'),
+    m('field', 'A traveller shares an orange', 'It is the best orange you have ever had.', [['person', 1, '#f4ead6'], ['camel', 2, '#d9a878']], 'camel'),
+  ],
+}
+/** For everywhere else. */
+export const QUIET: [string, string][] = [
+  ['Nobody about', 'Just the wind, and the basket ticking as it cools.'], ['A good soft landing', 'Not even the birds noticed.'],
+  ['Down for a while', 'There is no hurry to go up again.'], ['Somewhere in the middle', 'You could look for this place for years and not find it twice.'],
+]
