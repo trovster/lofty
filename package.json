@@ -1,6 +1,6 @@
 {
   "name": "lofty",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Rise gently. Wander freely. Land softly.",
@@ -11,10 +11,12 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "test": "node --test tests/*.test.mjs",
+    "startup": "python3 scripts/startup-images.py > /dev/null",
+    "artwork": "sh scripts/artwork.sh && npm run startup",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/fredoka": "^6.0.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
