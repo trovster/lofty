@@ -1,8 +1,8 @@
 # Lofty
 
-"Rise gently. Wander freely. Land softly."
+> **Rise gently. Wander freely. Land softly.**
 
-Playable at https://lofty.games.trovster.com. See PLAN.md for the design.
+Not built yet. It will be playable at https://lofty.games.trovster.com
 
 ```bash
 npm install
