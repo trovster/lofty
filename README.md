@@ -5,6 +5,8 @@
 > **Rise gently. Wander freely. Land softly.**
 
 [![Play Lofty](play-the-game.svg)](https://lofty.games.trovster.com)
+<br>
+[Find out more](https://games.trovster.com/lofty/)
 
 A relaxing hot air balloon ride, built with three.js. Light the burner, lift off, drift over the countryside on whatever wind you find, and put the basket down somewhere nice. There's no score, no timer and no way to fail.
 
@@ -13,7 +15,7 @@ A balloon has one control: up, or let yourself come down. The wind blows a diffe
 - **Four places:** England's fields and villages, the lavender of Provence, the rock chimneys of Cappadocia, and the red mud town and dunes of Timimoun in Algeria. Each is endless.
 - **Landings:** touch down and somebody usually comes to see you, whether that's a cricket team, a beekeeper or a ring of curious cows. White flags mark good spots, and so do villages, castles and lakes.
 - **Logbook:** every landing gets a page with a picture, a place and a few words.
-- **Balloons:** eleven patterns, and one you colour yourself.
+- **Balloons:** eleven patterns, and one you colour yourself. Seven of them turn up as your landings add up.
 
 A whole day passes in 22 minutes, from first light to a night of stars and back.
 
