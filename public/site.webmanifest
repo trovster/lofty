@@ -1,0 +1,12 @@
+{
+  "name": "Lofty",
+  "short_name": "Lofty",
+  "description": "Rise gently. Wander freely. Land softly.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#6fa8d6",
+  "theme_color": "#6fa8d6",
+  "icons": []
+}
